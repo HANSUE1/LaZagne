@@ -20,7 +20,7 @@ class RoguesTale(ModuleInfo):
             files = os.listdir(directory)
 
             for f in files:
-                if re.match('.*\.userdata', f):
+                if re.match(r'.*\.userdata', f):
                     # We've found a user file, now extract the hash and username
 
                     xmlfile = directory + '\\' + f
