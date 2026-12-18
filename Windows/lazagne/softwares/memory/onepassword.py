@@ -16,8 +16,8 @@ class OnePassword(ModuleInfo):
 
                 # Search for Account Details
                 account_details = r'{"title":".*","url":"(.*)","ainfo":"(.*)","ps":.*,"pbe":.*,' \
-                                  '"pgrng":.*,"URLs":\[{"l":".*","u":"(.*)"}\],"b5UserUUID":"(.*)",' \
-                                  '"tags":\[.*\]}'
+                                  r'"pgrng":.*,"URLs":\[{"l":".*","u":"(.*)"}\],"b5UserUUID":"(.*)",' \
+                                  r'"tags":\[.*\]}'
 
                 for _, v in mw.mem_search(account_details, ftype='groups'):
                     pwd_found.append({
