@@ -23,14 +23,14 @@ class Turba(ModuleInfo):
         # Find the location of steam - to make it easier we're going to use a try block
         # 'cos I'm lazy
         try:
-            with win.OpenKey(win.HKEY_CURRENT_USER, 'Software\Valve\Steam') as key:
+            with win.OpenKey(win.HKEY_CURRENT_USER, r'Software\Valve\Steam') as key:
                 results = winreg.QueryValueEx(key, 'SteamPath')
         except Exception:
             pass
 
         if results:
             steampath = string_to_unicode(results[0])
-            steamapps = os.path.join(steampath, u'SteamApps\common')
+            steamapps = os.path.join(steampath, r'SteamApps\common')
 
             # Check that we have a SteamApps directory
             if not os.path.exists(steamapps):
